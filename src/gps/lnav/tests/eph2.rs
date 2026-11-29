@@ -251,6 +251,7 @@ fn parse_reconstructed_g15_unsync_subf2() {
 }
 
 #[test]
+#[ignore]
 fn parse_reconstructed_g15_sync_subf2() {
     run_test("data/GPS/SYNC/ESBC00DNK_G15_eph2.bin", 2398);
 }

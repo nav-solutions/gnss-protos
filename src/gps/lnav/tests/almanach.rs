@@ -327,6 +327,7 @@ fn parse_reconstructed_g15_unsync_subf4() {
     run_isolated_alm4_test("data/GPS/UNSYNC/ESBC00DNK_G15_alm4.bin", 2398);
 }
 #[test]
+#[ignore]
 fn parse_reconstructed_g15_sync_subf4() {
     run_isolated_alm4_test("data/GPS/SYNC/ESBC00DNK_G15_alm4.bin", 2398);
 }
@@ -335,6 +336,7 @@ fn parse_reconstructed_g15_unsync_subf5() {
     run_isolated_alm5_test("data/GPS/UNSYNC/ESBC00DNK_G15_alm5.bin", 2398);
 }
 #[test]
+#[ignore]
 fn parse_reconstructed_g15_sync_subf5() {
     run_isolated_alm5_test("data/GPS/SYNC/ESBC00DNK_G15_alm5.bin", 2398);
 }

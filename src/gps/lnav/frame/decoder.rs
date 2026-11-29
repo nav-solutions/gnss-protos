@@ -3,6 +3,9 @@ use crate::{
     gps::lnav::{frame::GpsQzssLnavFrameBuilder, GpsQzssLnavFrame, GpsQzssLnavSubfDecoder},
 };
 
+#[cfg(feature = "log")]
+use log::debug;
+
 /// [GpsQzssLnavFrameDecoder] synchronizes to a GPS / QZSS bit stream and decodes
 /// 30s [GpsQzssFrame]s, wherever they are located (any bit alignment).
 ///
@@ -50,6 +53,10 @@ impl GpsQzssLnavFrameDecoder {
     /// Returns a [GpsQzssFrame] when this bit completes a valid frame.
     pub fn push_bit(&mut self, bit: bool) -> Option<GpsQzssLnavFrame> {
         let sbf = self.decoder.push_bit(bit)?;
+
+        #[cfg(feature = "log")]
+        debug!("decoded {:?}", sbf);
+
         self.builder.push_sbf(sbf)
     }
 
@@ -61,9 +68,9 @@ impl GpsQzssLnavFrameDecoder {
     /// several slices. To decode a complete buffer:
     ///
     /// ```
-    /// use gnss_protos::gps::lav::{
+    /// use gnss_protos::gps::lnav::{
     ///     GpsQzssLnavFrameDecoder,
-    ///     GpsQzssSubframe,
+    ///     GpsQzssLnavSubframe,
     ///     GPS_LNAV_FRAME_BYTES,
     /// };
     ///

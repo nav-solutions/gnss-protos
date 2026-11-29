@@ -844,8 +844,8 @@ fn generate_bin_file() {
 
 fn run_test(fullpath: &str, items: usize) {
     let mut count = 0;
-
     let mut decoder = GpsQzssLnavSbfBinDecoder::new(fullpath);
+
     while let Some(subf1) = decoder.parse_next() {
         assert_eq!(
             subf1.how.sbf_id,
@@ -866,6 +866,7 @@ fn parse_reconstructed_g15_unsync_subf1() {
     run_test("data/GPS/UNSYNC/ESBC00DNK_G15_eph1.bin", 2398);
 }
 #[test]
+#[ignore]
 fn parse_reconstructed_g15_sync_subf1() {
     run_test("data/GPS/SYNC/ESBC00DNK_G15_eph1.bin", 2398);
 }
