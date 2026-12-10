@@ -1,6 +1,6 @@
 [submodule "data"]
 	path = data
-	url = https://github.com:nav-solutions/data.git
+	url = https://github.com/nav-solutions/data.git
 [submodule "tools"]
 	path = tools
-	url = https://github.com:nav-solutions/tools.git
+	url = https://github.com/nav-solutions/tools.git
