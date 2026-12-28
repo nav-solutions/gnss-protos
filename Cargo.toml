@@ -1,6 +1,6 @@
 [package]
 name = "gnss-protos"
-version = "0.2.0"
+version = "0.3.0-alpha"
 license = "MPL-2.0"
 authors = ["Guillaume W. Bres <guillaume.bressaix@gmail.com>"]
 description = "GNSS protos encoder and decoder"
@@ -24,10 +24,10 @@ default = ["gps", "galileo"]
 # Unlock GPS (+QZSS) protocol
 gps = []
 
-std = []
-
 # Unlock Galileo (I/NAV) protocol
 galileo = []
+
+std = []
 
 # Unlock all protocols at once
 all = ["gps", "galileo"]
